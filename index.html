@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDash</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1 class="app-logo">MyDash</h1>
+      <select id="theme-select" class="theme-select" aria-label="Тема оформления">
+        <option value="light">Светлая</option>
+        <option value="dark">Тёмная</option>
+        <option value="silver">Серебро</option>
+        <option value="gradient">Градиент</option>
+        <option value="cute">Пудра</option>
+        <option value="sepia">Сепия</option>
+      </select>
+    </header>
+
+    <main id="widget-views" class="widget-views">
+      <section id="tab-panel-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home">
+        <div id="widget-grid" class="widget-grid"></div>
+      </section>
+      <section id="tab-panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-notes" hidden>
+        <div class="widget-view" id="view-notes"></div>
+      </section>
+      <section id="tab-panel-todo" class="tab-panel" role="tabpanel" aria-labelledby="tab-todo" hidden>
+        <div class="widget-view" id="view-todo"></div>
+      </section>
+      <section id="tab-panel-pomodoro" class="tab-panel" role="tabpanel" aria-labelledby="tab-pomodoro" hidden>
+        <div class="widget-view" id="view-pomodoro"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tab-bar" aria-label="Разделы">
+    <div class="tab-bar-inner" role="tablist" aria-label="Разделы">
+      <button type="button" role="tab" id="tab-home" class="tab-button" aria-selected="true" aria-controls="tab-panel-home" data-tab="home">Главная</button>
+      <button type="button" role="tab" id="tab-notes" class="tab-button" aria-selected="false" aria-controls="tab-panel-notes" data-tab="notes" tabindex="-1">Заметки</button>
+      <button type="button" role="tab" id="tab-todo" class="tab-button" aria-selected="false" aria-controls="tab-panel-todo" data-tab="todo" tabindex="-1">Список дел</button>
+      <button type="button" role="tab" id="tab-pomodoro" class="tab-button" aria-selected="false" aria-controls="tab-panel-pomodoro" data-tab="pomodoro" tabindex="-1">Pomodoro</button>
+    </div>
+  </nav>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "widgets": [
+    "clock",
+    "weather",
+    "notes",
+    "todo",
+    "pomodoro",
+    "quotes",
+    "currencies"
+  ],
+  "settings": {
+    "theme": "light",
+    "city": "Moscow"
+  }
+}
