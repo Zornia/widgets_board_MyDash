@@ -1,5 +1,6 @@
 import { getWidget } from './registry.js';
 import * as storage from './storage.js';
+import { initDailyImage } from './daily-image.js';
 
 const CONFIG_KEY = 'mydash-config';
 const ACTIVE_TAB_KEY = 'activeTab';
@@ -302,6 +303,7 @@ async function main() {
   try {
     currentConfig = await loadConfig();
     applyTheme(currentConfig.settings?.theme ?? 'light');
+    initDailyImage();
     renderHomeGrid(currentConfig.widgets, currentConfig);
     for (const id of TAB_WIDGET_IDS) {
       renderTabWidget(id, currentConfig);

@@ -109,12 +109,14 @@ body.theme-gradient {
   background-attachment: fixed;
 }
 
-body.theme-gradient .widget-card {
+body.theme-gradient .widget-card,
+body.theme-gradient .daily-image {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
-body.theme-cute .widget-card {
+body.theme-cute .widget-card,
+body.theme-cute .daily-image {
   border-radius: 1.1rem;
 }
 
@@ -202,6 +204,79 @@ body {
 
 .widget-view .widget-card {
   width: 100%;
+}
+
+.daily-image {
+  margin-bottom: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.daily-image-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+}
+
+.daily-image-content {
+  min-height: 4rem;
+}
+
+.daily-image-figure {
+  margin: 0;
+}
+
+.daily-image-picture {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 28vw, 320px);
+  object-fit: cover;
+  background: var(--input-bg);
+}
+
+.daily-image-caption {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.daily-image-description {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.daily-image-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.daily-image-meta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.daily-image-meta a:hover {
+  text-decoration: underline;
+}
+
+.daily-image-message,
+.daily-image-note {
+  margin: 0.75rem 1rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.daily-image-retry {
+  margin: 0 1rem 1rem;
 }
 
 .widget-card {
