@@ -12,8 +12,26 @@ const WMO_DESCRIPTIONS = {
   95: 'Гроза',
 };
 
+const WMO_ICONS = {
+  0: '☀️',
+  1: '🌤️',
+  2: '⛅',
+  3: '☁️',
+  45: '🌫️',
+  48: '🌫️',
+  51: '🌦️',
+  61: '🌧️',
+  71: '🌨️',
+  80: '🌧️',
+  95: '⛈️',
+};
+
 function describeWeather(code) {
   return WMO_DESCRIPTIONS[code] ?? 'Неизвестно';
+}
+
+function weatherIcon(code) {
+  return WMO_ICONS[code] ?? '🌡️';
 }
 
 let city = 'Moscow';
@@ -36,9 +54,20 @@ export default {
       .then((data) => {
         container.innerHTML = '';
 
+        const mainEl = document.createElement('div');
+        mainEl.className = 'weather-main';
+
+        const iconEl = document.createElement('span');
+        iconEl.className = 'weather-icon';
+        iconEl.textContent = weatherIcon(data.weatherCode);
+        iconEl.setAttribute('aria-hidden', 'true');
+
         const tempEl = document.createElement('div');
         tempEl.className = 'weather-temp';
-        tempEl.textContent = `${Math.round(data.temperature)}°`;
+        tempEl.textContent = `${Math.round(data.temperature)}°C`;
+
+        mainEl.appendChild(iconEl);
+        mainEl.appendChild(tempEl);
 
         const descEl = document.createElement('div');
         descEl.className = 'weather-desc';
@@ -48,7 +77,7 @@ export default {
         cityEl.className = 'weather-city';
         cityEl.textContent = data.cityName;
 
-        container.appendChild(tempEl);
+        container.appendChild(mainEl);
         container.appendChild(descEl);
         container.appendChild(cityEl);
       })
@@ -72,7 +101,7 @@ async function fetchWeather(cityName) {
 
   const { latitude, longitude, name } = geoData.results[0];
 
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&temperature_unit=celsius`;
   const weatherRes = await fetch(weatherUrl);
   if (!weatherRes.ok) throw new Error('Weather fetch failed');
 

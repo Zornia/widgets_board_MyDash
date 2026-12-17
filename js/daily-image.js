@@ -36,6 +36,33 @@ function saveCached(data) {
   storage.set(STORAGE_KEY, data);
 }
 
+function imageSrc(image) {
+  const original = image?.thumbnail?.source || image?.image?.source || '';
+  if (typeof original !== 'string' || !original) return '';
+
+  return original.replace(/\/\d+px-/, '/1280px-');
+}
+
+function imageTitle(image) {
+  const raw = typeof image?.title === 'string' ? image.title : '';
+  return raw.replace(/^File:/, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ').trim();
+}
+
+function titleFromData(data) {
+  if (typeof data?.title === 'string' && data.title.trim()) return data.title.trim();
+
+  const page = typeof data?.filePage === 'string' ? data.filePage : '';
+  const match = page.match(/\/File:(.+)$/);
+  if (!match) return '';
+
+  const name = match[1];
+  try {
+    return decodeURIComponent(name).replace(/\.[^.]+$/, '').replace(/_/g, ' ').trim();
+  } catch {
+    return name.replace(/\.[^.]+$/, '').replace(/_/g, ' ').trim();
+  }
+}
+
 function licenseLabel(license) {
   if (!license || typeof license.code !== 'string') return 'Лицензия';
 
@@ -67,18 +94,19 @@ function renderImage(data, options = {}) {
   const image = document.createElement('img');
   image.className = 'daily-image-picture';
   image.src = data.src;
-  image.alt = (data.description || 'Изображение дня').slice(0, 200);
+  image.alt = (titleFromData(data) || data.description || 'Изображение дня').slice(0, 200);
   image.decoding = 'async';
   figure.appendChild(image);
 
   const caption = document.createElement('figcaption');
-  caption.className = 'daily-image-caption';
+  caption.className = 'daily-image-caption daily-image-overlay';
 
-  if (data.description) {
-    const description = document.createElement('p');
-    description.className = 'daily-image-description';
-    description.textContent = data.description;
-    caption.appendChild(description);
+  const title = titleFromData(data);
+  if (title) {
+    const titleEl = document.createElement('p');
+    titleEl.className = 'daily-image-name';
+    titleEl.textContent = title;
+    caption.appendChild(titleEl);
   }
 
   const meta = document.createElement('div');
@@ -86,6 +114,7 @@ function renderImage(data, options = {}) {
 
   if (data.author) {
     const author = document.createElement('span');
+    author.className = 'daily-image-author';
     author.textContent = `Автор: ${data.author}`;
     meta.appendChild(author);
   }
@@ -98,8 +127,11 @@ function renderImage(data, options = {}) {
     meta.appendChild(createLink('Открыть на Викискладе ↗', data.filePage, 'daily-image-source'));
   }
 
-  caption.appendChild(meta);
-  figure.appendChild(caption);
+  if (title || data.author) {
+    caption.appendChild(meta);
+    figure.appendChild(caption);
+  }
+
   container.replaceChildren(figure);
 
   if (stale) {
@@ -159,11 +191,13 @@ async function loadToday() {
 
     const payload = await response.json();
     const image = payload?.image;
-    if (!image?.thumbnail?.source) throw new Error('No image in response');
+    const src = imageSrc(image);
+    if (!src) throw new Error('No image in response');
 
     const data = {
       date,
-      src: image.thumbnail.source,
+      src,
+      title: imageTitle(image),
       description: image.description?.text || image.title?.replace(/^File:/, '') || '',
       author: image.artist?.text || '',
       license: {
@@ -189,7 +223,10 @@ export function initDailyImage() {
 
   const cached = loadCached();
   if (cached?.date === todayKey()) {
-    renderImage(cached);
+    const upgradedSrc = typeof cached.src === 'string' ? cached.src.replace(/\/\d+px-/, '/1280px-') : cached.src;
+    const data = upgradedSrc && upgradedSrc !== cached.src ? { ...cached, src: upgradedSrc } : cached;
+    if (data !== cached) saveCached(data);
+    renderImage(data);
     return;
   }
 
