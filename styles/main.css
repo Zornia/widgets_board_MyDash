@@ -167,16 +167,27 @@ body {
 }
 
 .theme-select {
-  background: var(--card-bg);
+  appearance: none;
+  -webkit-appearance: none;
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  padding: 0.65rem 0.9rem;
+  padding: 0.65rem 1.55rem 0.65rem 0.75rem;
   font-family: inherit;
   font-size: clamp(0.95rem, 1vw, 1.1rem);
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: background 0.15s;
+  transition: background-color 0.15s;
+  width: max-content;
+  background-color: var(--card-bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.8rem) calc(50% + 0.1rem),
+    calc(100% - 0.5rem) calc(50% + 0.1rem);
+  background-size: 0.3rem 0.3rem, 0.3rem 0.3rem;
+  background-repeat: no-repeat;
 }
 
 .theme-select:hover {
@@ -264,7 +275,9 @@ body {
 
 .daily-image-name {
   margin: 0;
-  font-size: clamp(1rem, 1.1vw, 1.2rem);
+  color: #ffffff;
+  font-size: clamp(1.125rem, 1.225vw, 1.325rem);
+  font-weight: 700;
   line-height: 1.5;
 }
 
